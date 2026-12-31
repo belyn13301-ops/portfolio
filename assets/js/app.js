@@ -33,21 +33,36 @@ function typeBios(){
 typeBios();
 
 /* BIOS结束 → 显示进入世界界面（CRT显示器） */
-setTimeout(()=>{
-  const boot=document.getElementById('bootScreen');
-  boot.classList.add('fadeout');
-  setTimeout(()=>{
-    boot.style.display='none';
-    document.getElementById('worldGate').classList.add('show');
-  },700);
-},4200);
+const bootEl=document.getElementById('bootScreen');
+const gateEl=document.getElementById('worldGate');
+let __booted=false;
+try{__booted=sessionStorage.getItem('ctbu-booted')==='1';}catch(_){}
+function showGate(){
+  bootEl.classList.add('fadeout');
+  setTimeout(()=>{bootEl.style.display='none';gateEl.classList.add('show');},700);
+}
+if(__booted){
+  /* 同一会话已开过机：刷新/返回不再重复罚站 4 秒 */
+  bootEl.style.display='none';
+  gateEl.classList.add('show');
+}else{
+  typeBios();
+  var __bootTimer=setTimeout(showGate,4200);
+  /* 可点击的跳过按钮 */
+  var skipBtn=document.createElement('button');
+  skipBtn.type='button';
+  skipBtn.textContent='跳过动画 Skip →';
+  skipBtn.setAttribute('style','position:absolute;right:18px;bottom:16px;z-index:50;background:rgba(255,255,255,.08);color:#cfc8ff;border:1px solid rgba(207,200,255,.4);border-radius:16px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;');
+  skipBtn.addEventListener('click',function(){clearTimeout(__bootTimer);showGate();});
+  bootEl.appendChild(skipBtn);
+}
 
 /* 点击"进入" → 显示器放大过渡 → CRT扫描线 → 大显示器桌面 */
-document.getElementById('gateEnter').addEventListener('click',()=>{
-  const gate=document.getElementById('worldGate');
-  gate.classList.add('entering');
+function enterWorld(afterReady){
+  gateEl.classList.add('entering');
+  try{sessionStorage.setItem('ctbu-booted','1');}catch(_){}
   setTimeout(()=>{
-    gate.classList.add('hide');
+    gateEl.classList.add('hide');
     document.getElementById('monitorFrame').classList.add('show');
     const po=document.getElementById('crtPoweron');
     po.style.display='flex';
@@ -55,9 +70,32 @@ document.getElementById('gateEnter').addEventListener('click',()=>{
       document.getElementById('desktop').classList.add('ready');
       po.classList.add('fadeout');
       setTimeout(()=>{po.style.display='none';},600);
+      if(afterReady)afterReady();
     },1000);
   },1000);
-});
+}
+/* 进入桌面后的默认导览：首次自动打开履历，避免访客面对空桌面不知所措 */
+function defaultTour(force){
+  if(force){openWin('about');return;}
+  try{
+    if(!sessionStorage.getItem('ctbu-welcomed')){
+      sessionStorage.setItem('ctbu-welcomed','1');
+      setTimeout(()=>openWin('about'),400);
+    }
+  }catch(_){}
+}
+document.getElementById('gateEnter').addEventListener('click',()=>enterWorld(()=>defaultTour(false)));
+/* 极速浏览入口：跳过等待直达桌面并打开履历 */
+(function(){
+  var fastBtn=document.createElement('button');
+  fastBtn.type='button';
+  fastBtn.className='gate-btn enter';
+  fastBtn.textContent='⚡ 极速浏览（直达履历与代表作）';
+  fastBtn.setAttribute('style','margin-top:10px;font-size:12.5px;padding:10px 22px;opacity:.88;');
+  fastBtn.addEventListener('click',function(e){e.stopPropagation();enterWorld(()=>defaultTour(true));});
+  var leave=document.getElementById('gateLeave');
+  if(leave&&leave.parentElement)leave.parentElement.appendChild(fastBtn);
+})();
 
 /* 点击"再想想" → 显示器抖动 + 文字变化 */
 const leaveTexts=[
@@ -173,10 +211,6 @@ const WINDOWS=[
 
 /* ============ 项目详情数据（图片/视频后续自己填） ============ */
 const PROJECTS={
-  peiyang:{tag:'方案',title:'项目化学习培养方案',meta:'角色：项目负责人｜时间：大一寒假｜状态：暂停中',
-    desc:'学院老师委托的项目，我把它当成完整项目来做。寒假期间同时兼顾计财股实习和支教，时间很紧，仍然坚持先调研再动笔：访谈了两位获奖较多的学长和我的指导老师，拿到真实需求后再倒推方案结构，独立完成整套培养方案撰写。',
-    images:[],video:'',
-    result:'完成整套培养方案撰写；访谈2位学长 + 1位指导老师；因精力有限项目后续暂停，未推进到落地阶段，也无获奖。'},
   hangyan:{tag:'竞赛',title:'潮流盲盒玩具行研报告',meta:'角色：团队队长｜时间：大一下｜赛事：2026第四届全国大学生预见未来行研大赛（复赛）',
     desc:'4人团队，我任队长，负责选题、分工与进度统筹，带队从0到1完成潮流盲盒玩具行业研究。零基础起步，自学AI智能体搭建与自动化工作流，用AI辅助完成Python数据清洗与行业分析。过程中确立了一条原则：AI做执行，人做判断——所有分析结论必须回到原始数据校验。',
     images:[],video:'',
@@ -184,11 +218,8 @@ const PROJECTS={
   skill:{tag:'AIGC',title:'求职面试AI Skill',meta:'角色：设计者｜时间：2026暑期｜项目：北辰青年实习',
     desc:'北辰青年实习期间产出。把「精准投递」做成5步工作流：岗位拆解 → 经历匹配 → 简历定制 → 面试准备 → 面试官视角复盘。每一步都明确划分AI做什么、人做什么。四条不可违背的原则：一岗一策、证据导向（不编造）、诚实面对缺口、人做判断。',
     images:[],video:'',
-    result:'产出可复用的AI Skill文档（v1.1，Step5 为迭代新增）；已用阿里巴巴产品经理-用户研究方向岗位完成真实测试验证；协作原则可迁移到其他工作流设计。',doc:'skill_doc.html',docLabel:'📖 查看skill'},
-  workflow:{tag:'AIGC',title:'AI智能体与工作流搭建',meta:'角色：自主学习者｜时间：持续进行中',
-    desc:'从零基础自学AI智能体搭建与自动化工作流设计，把AI从「一次性工具」升级为「可复用的工作流」。实践包括Hermes本地化部署、WorkBuddy工具联动等。我的判断标准：重复做超过3次的事，就该固化成工作流。',
-    images:[],video:'',
-    result:'掌握AI智能体搭建与自动化工作流设计；求职面试AI Skill是这套能力的实际产出。'},
+    result:'产出可复用的AI Skill文档（v1.1，Step5 为迭代新增）；已用阿里巴巴产品经理-用户研究方向岗位完成真实测试验证；协作原则可迁移到其他工作流设计。',doc:'skill_doc.html',docLabel:'📖 完整设计文档',
+    links:[{href:'defense/index.html',label:'📄 Skill 下载页'}]},
   navsite:{tag:'网站',title:'CTBU一只喵学习干货导航站',meta:'角色：独立开发者｜状态：已上线｜对象：CTBU新生',
     desc:'面向新生的校园信息导航网站，把分散在各个群和公众号里的信息，按「入学 / 学习 / 生活」重组为能按场景检索的结构，减少新生信息差。从信息梳理到设计开发独立完成。',
     images:[],video:'',
@@ -197,15 +228,6 @@ const PROJECTS={
     desc:'这是为喜欢花的小余老师定制的个人网站，从发现需求到设计完成，均为独立进行。做成温馨的花园风格——因为她爱花；页面里还留了护嗓小贴士，讲几节课，嗓子最辛苦。',
     images:[],video:'',
     result:'网站已上线；获得老师认可。',website:'xiaoyulaoshi.html'},
-  zongce:{tag:'工具',title:'综测评算台',meta:'角色：独立设计 &amp; 开发｜时间：2026.09｜对象：班级班委｜形态：单文件网页工具',
-    desc:'班委每学期都要算一次综测加分：几十号人、上百张证书照片，靠 Excel 手工加，错一条就要从头返工，更麻烦的是——算完了没人说得清哪一分是怎么来的，公示时被问一句就答不上。<br><br>我把它重做成一个单文件网页工具，四步走完：<br>① <strong>喂规则</strong>——把学院加分细则逐条录进「规则对照表」，每条配条款编号和匹配关键词，这是全班算分的唯一依据；<br>② <strong>喂证书</strong>——证书照片交给 AI 批量识别成结构化 CSV，导入后工具自动匹配规则、标出重复和存疑项；<br>③ <strong>复核</strong>——匹配不上或拿不准的，单独进「待确认」列表，一条一条由班委拍板；<br>④ <strong>出表</strong>——一键导出明细、汇总、待确认三张表，可以直接拿去公示。<br><br>原则只有一条：AI 只出归类建议，拍板权始终在人手上。',
-    images:[],
-    shots:[
-      {src:'assets/img/zongce-steps.png',cap:'使用说明：四步流程，每一步都写清楚「哪一步由工具做、哪一步必须人来定」'},
-      {src:'assets/img/zongce-rules.png',cap:'规则对照表：加分细则逐条入库，每条带条款编号与匹配关键词——这一页是全班算分的唯一依据'}
-    ],
-    video:'',
-    result:'工具已上线公开可用；内置重庆工商大学 2026 版加分规则表（60+ 条）；跑通「规则解析 → 证书识别 → 人工复核 → 导出三张表」全流程；录入的数据只存在使用者自己的浏览器里，不上传任何服务器；把原本无法复核的手工加账，变成每条都有出处、可以直接公示的账。',website:'https://belyn13301-ops.github.io/zongce/'},
   kepu:{tag:'课件',title:'云课堂创意课件与插件',meta:'角色：课程设计 & 前端实现｜时间：2026 秋 · 六年级趣味科学｜形式：单文件交互网页',
     desc:'给云课堂六年级孩子做的互动课件《生物的启示》。不是把 PPT 搬到网页上，而是按真实课堂节奏重新设计：12 页，含 40 分钟倒计时、教师提示（T 键随时看）、动手环节、过关挑战和收口金句页；下课前还能打开「班级花园」——一个把举手、答题、分享换成花朵与积分的班级积分插件，把课堂氛围和纪律一起解决。整个项目写成单个 HTML 文件，不依赖网络和外部素材，对方学校电脑再旧、网再卡，也能直接打开就讲。',
     images:[],video:'',
@@ -220,12 +242,10 @@ const PROJECTS={
 function openProjectDetail(pid){
   const p=PROJECTS[pid];if(!p)return;
   const isHangyan=(pid==='hangyan');
-  const isPeiyang=(pid==='peiyang');
   const isInsight=(pid==='insight');
   document.getElementById('pd-pdf-preview').style.display=isHangyan?'block':'none';
-  document.getElementById('pd-pdf-preview-peiyang').style.display=isPeiyang?'block':'none';
   document.getElementById('pd-pdf-preview-insight').style.display=isInsight?'block':'none';
-  if(isHangyan||isPeiyang||isInsight){
+  if(isHangyan||isInsight){
     // hangyan项目只显示PDF预览，隐藏其他内容
     document.getElementById('pd-tag').style.display='none';
     document.getElementById('pd-title').style.display='none';
@@ -275,6 +295,12 @@ function openProjectDetail(pid){
       var docBtn = '<br><br><a href="' + p.doc + '" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);">' + docLabel + '</a>';
       document.getElementById('pd-result').innerHTML += docBtn;
     }
+    if(p.links&&p.links.length){
+      p.links.forEach(function(l){
+        var lb = '<a href="' + l.href + '" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);margin-left:10px;">' + l.label + '</a>';
+        document.getElementById('pd-result').innerHTML += lb;
+      });
+    }
     if(p.website){
       var btn = '<br><br><a href="' + p.website + '" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);">🌐 访问这个网站</a>';
       document.getElementById('pd-result').innerHTML += btn;
@@ -285,7 +311,7 @@ function openProjectDetail(pid){
   focusWin(win.dataset.win);
   placeWin(win);                       /* 项目详情是最常点的窗口，也要居中弹出 */
   const titleEl=win.querySelector('.win-title');titleEl.textContent='';
-  const full=isHangyan?'潮流盲盒玩具行研报告.pdf':(isPeiyang?'人才培养方案项目化学习汇报.pdf':(isInsight?'校园招募洞察报告.pdf':p.title));let i=0;
+  const full=isHangyan?'潮流盲盒玩具行研报告.pdf':(isInsight?'校园招募洞察报告.pdf':p.title);let i=0;
   const iv=setInterval(()=>{titleEl.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(iv);},55);
 }function closeProjectDetail(){
   const win=document.getElementById('win-project-detail');
@@ -596,3 +622,40 @@ function closeZhijiao(){
   var win=document.getElementById('win-zhijiao');
   if(win){win.classList.add('closed');win.classList.remove('show','active','max');}
 }
+
+/* ============ 联系方式一键复制 + Toast 反馈 ============ */
+(function(){
+  function toast(msg){
+    var t=document.createElement('div');
+    t.className='ctbu-toast';
+    t.innerHTML='<span class="t-ico">✓</span>'+msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){t.classList.add('show');});
+    setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove();},300);},1800);
+  }
+  function fallbackCopy(txt,done){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ if(document.execCommand('copy'))done(); }catch(_){}
+    ta.remove();
+  }
+  function copyText(txt,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done);});
+    }else{ fallbackCopy(txt,done); }
+  }
+  var platData={'邮箱':'long_qiuling001@163.com','小红书':'CTBU一只喵','抖音':'CTBU一只喵'};
+  document.querySelectorAll('#win-contact .plat').forEach(function(el){
+    el.style.cursor='pointer';
+    el.setAttribute('title','点击复制');
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      var key=el.textContent.trim();
+      var val=platData[key]||key;
+      copyText(val,function(){toast('已复制：'+val);});
+    });
+  });
+})();

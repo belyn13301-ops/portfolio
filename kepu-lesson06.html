@@ -801,7 +801,7 @@
 <section class="slide" id="sum" data-part="3" data-min="2">
   <div class="teacher-tip">7 环会自动播放。念完齐读，开花园撒花。最后布置一句：下节课我们去看<b>蚂蚁和蜜蜂</b>——蚂蚁那么小，为什么能搬动比自己大几十倍的东西？它们没有队长喊口令，又是怎么排好队的？</div>
   <h2>🧭 从头串一遍：今天我是怎么想明白的</h2>
-  <div id="flow">
+  <div id="flow" class="flow">
     <div class="flow-item"><div class="fq">🍄 回顾</div><div class="fa">草被吃光 → 土松了 → 风吹水冲 → 变成荒漠<span class="why">→ 生物之间是连着的，拽断一环整张网都受影响</span></div></div>
     <div class="flow-arrow">↓</div>
     <div class="flow-item"><div class="fq">❓ 问题</div><div class="fa">人类遇到难题，除了自己想，还能问谁？<span class="why">→ 可以问生物</span></div></div>
@@ -1078,7 +1078,7 @@ qShow(0);
   window.__KToolsLoaded = true;
 
   /* ---------- 默认花名册（由注入脚本填充；只含姓名，无任何身份证信息） ---------- */
-  var DEFAULT_ROSTER = ["郑幸睿","刘轩硕","王瑄","赵佳璐","孟思宇","张艺涵","张愉晗","孟佳涵","孟婉瑜","杨皓月","孟宸宇","杨绍恩","纪欣羽","张依依","王睿琳","曲研硕","赵梦雨","刘婉晴","杨雨含","张欣苒","杨晨睿","袁祥","路馨岚","张静瑜","张睿博","周航","程世展","张佳昊","吕科延","孟义凯","张艺颖","朱梦欢","姜涵月","孟怡菲","刘一瑶","张晋硕","刘乐宁","刘玥含","刘怡珮","龚御辰","范宇博","苏嘉琪","周思彤","孙艺硕","孟嘉城","张育硕","秦金果","杨佩霖","刘卓依","刘念","孟睿妍","张琪琦","杨艺霖","张金浩"];
+  var DEFAULT_ROSTER = [];
 
   var LS_ROSTER = 'kt_roster_v1';   // 名单
   var LS_POOL = 'kt_pool_v1';       // 本轮未点到的名字池
@@ -1374,8 +1374,6 @@ qShow(0);
   layerCert.id = 'ktCert';
   layerCert.className = 'kt-layer';
   layerCert.innerHTML = [
-    '<div style="width:min(900px,94vw)">',
-    '  <div class="kt-cert-card">',
     '<div style="width:min(900px,94vw)">',
     '  <div class="kt-cert-card">',
     '    <div class="kt-c1">奖　状</div>',
@@ -1699,7 +1697,7 @@ qShow(0);
     $('ktPickName').textContent = '准备点名';
     $('ktPickSub').textContent = st.total
       ? ('共 ' + st.total + ' 人 · 本轮还剩 ' + st.left + ' 人未点')
-      : '还没有名单，点「👥 名单」导入';
+      : '还没有名单：点「👥 名单」导入，或「🌱 花园 → 📂 恢复」读取本地备份';
     if (!current) { $('ktPickCheer').disabled = true; $('ktPickCert').disabled = true; }
   }
   function closePick() { layerPick.classList.remove('on'); }
@@ -1709,7 +1707,7 @@ qShow(0);
     var list = roster();
     if (!list.length) {
       $('ktPickName').textContent = '名单是空的';
-      $('ktPickSub').textContent = '点工具条「👥 名单」把学生名字粘进去（每行一个）';
+      $('ktPickSub').textContent = '点「👥 名单」把学生名字粘进去（每行一个），或「🌱 花园 → 📂 恢复」读取本地备份';
       return;
     }
     var p = pool();
@@ -2210,7 +2208,7 @@ qShow(0);
     var grid = $('ktGGrid');
     if (!grid) { return; }
     if (!names.length) {
-      grid.innerHTML = '<div class="kt-g-tip" style="grid-column:1/-1">还没有名单：关掉这里，点工具条「👥 名单」把学生名字粘进去（每行一个），花园就会长出来。</div>';
+      grid.innerHTML = '<div class="kt-g-tip" style="grid-column:1/-1">还没有名单：点工具条「👥 名单」把学生名字粘进去（每行一个），或「🌱 花园 → 📂 恢复」读取本地备份，花园就会长出来。</div>';
       $('ktGStats').textContent = '—';
       renderDetail();
       return;
@@ -2590,7 +2588,7 @@ qShow(0);
   };
   $('ktGAll').onclick = function () {
     var list = roster();
-    if (!list.length) { toast('名单是空的，先去「👥 名单」导入。', 2600); return; }
+    if (!list.length) { toast('名单是空的：点「👥 名单」导入，或「🌱 花园 → 📂 恢复」读取本地备份。', 2600); return; }
     addScore(list, 1, 'all');
     fettiBurst(90);
     toast('全班 ' + list.length + ' 人各 +1 分 🌱', 2600);

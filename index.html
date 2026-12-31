@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>苹果的7300則故事 belong to me & you </title>
+<title>苹果的7300則故事 belong to me &amp; you</title>
+<meta name="description" content="龙秋玲的个人作品集 — 重庆工商大学市场营销在读，AIGC 实践者与 AI 工作流建设者。云课堂支教互动课件、求职面试 AI Skill、校园导航站、行研报告与文字作品。">
+<meta name="theme-color" content="#f6e6e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="苹果的7300則故事 belong to me & you">
+<meta property="og:description" content="龙秋玲的个人作品集 — 做项目、搭工作流、写东西，都是跟世界对话的方式。">
+<meta property="og:url" content="https://belyn13301-ops.github.io/portfolio/">
+<meta property="og:image" content="https://belyn13301-ops.github.io/portfolio/assets/img/img02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/clarity-loader.js" async></script>
 </head>
@@ -19,6 +28,7 @@
   <div class="bios-text" id="biosText"></div>
   <div class="boot-bar"><div class="boot-bar-fill"></div></div>
   <div class="boot-hint">LOADING YOUR LITTLE CORNER...</div>
+  <button id="bootSkip" type="button" class="boot-skip">跳过动画 / Skip →</button>
 </div>
 
 <!-- 进入世界界面（CRT显示器） -->
@@ -34,6 +44,7 @@
         <button class="gate-btn enter" id="gateEnter">进入 ♡</button>
         <button class="gate-btn leave" id="gateLeave">再想想</button>
       </div>
+      <button class="gate-fast" id="gateFast" type="button">⚡ 极速浏览 · 直达履历与代表作</button>
     </div>
     <div class="crt-brand">CTBU-OS · v2.0</div>
   </div>
@@ -45,6 +56,21 @@
 <div class="crt-poweron" id="crtPoweron" style="display:none;">
   <div class="scan-line"></div>
   <div class="flash"></div>
+</div>
+
+<!-- 自定义光标（放在 body 直接子级，不随 .monitor-screen 的 transform 偏移） -->
+<div class="cursor-star" id="cursorStar">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="cursorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ffb3d9;stop-opacity:1"/>
+        <stop offset="50%" style="stop-color:#ff6ec7;stop-opacity:1"/>
+        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1"/>
+      </linearGradient>
+    </defs>
+    <path d="M16,3 L19.5,12 L29,12 L21.5,17.5 L24.5,28 L16,22.5 L7.5,28 L10.5,17.5 L3,12 L12.5,12 Z" fill="url(#cursorGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16,6 L18.5,13 L26,13 L20,17.5 L22,25 L16,21 L10,25 L12,17.5 L6,13 L13.5,13 Z" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.5"/>
+  </svg>
 </div>
 
 <!-- 大显示器框架 -->
@@ -64,21 +90,6 @@
 <!-- 动态极光壁纸 -->
 <div class="aurora"></div>
 <div class="desktop-bg"></div>
-
-<!-- 自定义光标 -->
-<div class="cursor-star" id="cursorStar">
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="cursorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style="stop-color:#ffb3d9;stop-opacity:1"/>
-        <stop offset="50%" style="stop-color:#ff6ec7;stop-opacity:1"/>
-        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1"/>
-      </linearGradient>
-    </defs>
-    <path d="M16,3 L19.5,12 L29,12 L21.5,17.5 L24.5,28 L16,22.5 L7.5,28 L10.5,17.5 L3,12 L12.5,12 Z" fill="url(#cursorGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M16,6 L18.5,13 L26,13 L20,17.5 L22,25 L16,21 L10,25 L12,17.5 L6,13 L13.5,13 Z" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.5"/>
-  </svg>
-</div>
 
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
@@ -203,12 +214,14 @@
       <div class="sec-title">我走过的路</div>
       <p style="text-align:center;color:var(--ink-soft);margin:2px 0 16px;font-size:14px;">走商工复合型人才道路，做被需要的产品。</p>
       <div class="timeline">
-        <div class="tl-item"><div class="yr">教育</div><div class="tx"><strong>重庆工商大学 · 市场营销</strong>｜2025.9 - 2029.6（大二在读）<br>通过大学英语四级；独立开展AI方向用户使用研究，学术论文已完成初稿框架后推翻重做，目前独立推进中，拟请本校导师指导。</div></div>
-        <div class="tl-item"><div class="yr">实习</div><div class="tx"><strong>北辰青年 · 暑期线上实习</strong>｜2026.7 - 2026.8<br>产出AI时代个人说明书、校园招募洞察报告、50+张校园内容卡片、求职面试AI Skill；担任训练营面试官。<br><span style="display:inline-block;margin-top:6px;padding:3px 12px;background:linear-gradient(135deg,#fff5e6,#ffe8cc);border:1px solid #f0c674;border-radius:20px;font-size:12px;color:#b8860b;">🏆 优秀个人提名 · 28 / 250+ 人</span><br>实习结业后获得腾讯云AI校园大使项目保荐资格，综合评估满课学业、支教任务、个人作品集迭代的精力负荷后选择婉拒，优先深耕AI产品方向个人实践沉淀。<br><button onclick="openBeichenDetail()" style="margin-top:6px;margin-left:8px;padding:3px 12px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);cursor:pointer;font-family:var(--hand);">📁 查看实习详情</button></div></div>
-        <div class="tl-item"><div class="yr">实习</div><div class="tx"><strong>钦南区教育局 · 计财股行政实习</strong>｜1个月<br>参与南区各校票据归档与核对；协助经费报表核对与数据录入，日均接听 3–4 通咨询电话。<br><button onclick="openInternshipDetail()" style="margin-top:8px;padding:4px 14px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);cursor:pointer;font-family:var(--hand);">📁 查看实习记录</button></div></div>
+        <div class="tl-item"><div class="yr">教育</div><div class="tx"><strong>重庆工商大学 · 市场营销</strong>｜2025.9 - 2029.6（大二在读）<br>主修消费者行为学、市场调研与预测、品牌管理；通过大学英语四级（CET-4）。</div></div>
+        <div class="tl-item"><div class="yr">实习</div><div class="tx"><strong>北辰青年 · 暑期线上实习</strong>｜2026.7 - 2026.8<br>独立完成 10+ 个网站需求拆解与原型设计，GitHub 部署 5+ 个网站；产出校园招募洞察报告、50+ 张校园内容卡片、求职面试 AI Skill（含 Dify 论文辅助 Agent 复用实践）；担任训练营面试官。<br><span style="display:inline-block;margin-top:6px;padding:3px 12px;background:linear-gradient(135deg,#fff5e6,#ffe8cc);border:1px solid #f0c674;border-radius:20px;font-size:12px;color:#b8860b;">🏆 优秀个人提名 · 28 / 250+ 人（前 11%）</span><br>实习结业后获得腾讯云AI校园大使项目保荐资格，综合评估满课学业、支教任务、个人作品集迭代的精力负荷后选择婉拒，优先深耕AI产品方向个人实践沉淀。<br><button onclick="openBeichenDetail()" style="margin-top:6px;margin-left:8px;padding:3px 12px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);cursor:pointer;font-family:var(--hand);">📁 查看实习详情</button></div></div>
+        <div class="tl-item"><div class="yr">实习</div><div class="tx"><strong>钦南区教育局 · 计财股行政实习</strong>｜2026.1 - 2026.2<br>对接全区中小学及 50+ 所幼儿园，主动外呼 30+ 通催报；1200+ 份公文与财务台账归档零返工，日均接听 3–4 通群众来电。<br><button onclick="openInternshipDetail()" style="margin-top:8px;padding:4px 14px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);cursor:pointer;font-family:var(--hand);">📁 查看实习记录</button></div></div>
+        <div class="tl-item"><div class="yr">支教</div><div class="tx"><strong>北京童年一课 · 云课堂支教讲师</strong>｜2026.1 - 2026.12（完整两学期）<br>春季四年级《趣味阅读》（50+ 人）因偏远地区网络受限反复磨合；秋季六年级《趣味科学》<strong>全勤上完 14 节课</strong>，累计服务 100+ 名学生；自研 HTML 互动课件与「班级花园」插件，沉淀「AI + 教育」课件 SOP，获 <strong>2026 年秋季学期「优秀课」荣誉证书</strong>。<br><button onclick="openZhijiao()" style="margin-top:8px;padding:4px 14px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1px solid #81c784;border-radius:20px;font-size:12px;color:#2e7d32;cursor:pointer;font-family:var(--hand);">🌱 查看支教详情</button></div></div>
+        <div class="tl-item"><div class="yr">校园</div><div class="tx"><strong>学院资助负责人 · 优秀团班干</strong>｜大一至今<br>拆解助学金申请流程，逐项核对材料与时间节点，帮助近 10 位同学获助，累计 5 万+ 元。</div></div>
         <div class="tl-item"><div class="yr">校园</div><div class="tx"><strong>项目化学习培养方案 · 项目负责人</strong>（大一上）<br>承接学院专项任务，独立推进方案设计、师生访谈调研、需求整理与整套培养方案撰写落地。</div></div>
         <div class="tl-item"><div class="yr">校园</div><div class="tx"><strong>第四届全国大学生预见未来行研大赛 · 团队队长</strong>（大一下）<br>带队从0到1完成行业研究，自主学习AI智能体搭建与自动化工作流，用AI辅助Python数据清洗与行业分析。<br><button onclick="openHangyanDetail()" style="margin-top:8px;padding:4px 14px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);cursor:pointer;font-family:var(--hand);">📁 查看比赛详情</button></div></div>
-        <div class="tl-item"><div class="yr">校园</div><div class="tx"><strong>北京童年一课 · 云课堂支教讲师</strong>（大一寒假至今）<br>独立完成备课、授课、课堂互动、课后复盘全流程，长期开展公开授课。教授四年级趣味阅读（一个班 50 余人），本学期起换为六年级趣味科学。<br><button onclick="openZhijiao()" style="margin-top:8px;padding:4px 14px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1px solid #81c784;border-radius:20px;font-size:12px;color:#2e7d32;cursor:pointer;font-family:var(--hand);">🌱 查看支教详情</button></div></div>
+        <div class="tl-item"><div class="yr">资质</div><div class="tx">中国红十字会 CPR + AED 心肺复苏培训证书（持证有效期内）｜CET-4｜3 首诗歌入选中国诗歌网「每日好诗」</div></div>
       </div>
       <div class="chips" style="margin-top:18px;"><span class="chip">AI工作流搭建</span><span class="chip">Python数据清洗</span><span class="chip">用户访谈</span><span class="chip">项目统筹</span><span class="chip">结构化思维</span><span class="chip">公开授课</span><span class="chip">公文整理</span></div>
       <!-- 「下载完整简历」按钮已暂时移除。
@@ -224,17 +237,20 @@
       <div class="kicker">// projects.folder</div>
       <div class="sec-title">我在做什么</div>
       <div class="journal"><div class="j-head">doing.sys</div><div class="screen"><p>&gt; AIGC实践者 · AI工作流建设者</p><p>&gt; 做项目、搭工作流、写东西</p><p>&gt; 都是跟世界对话的方式</p><span class="lcd-mini">state: building ♥　mem: ok</span></div></div>
+      <div class="subsite-row">
+        <a class="subsite-btn" href="portfolio.html" target="_blank">🎨 AI 作品集</a>
+        <a class="subsite-btn" href="defense/index.html" target="_blank">📄 简历 Skill 下载页</a>
+        <a class="subsite-btn" href="https://belyn13301-ops.github.io/ctbu-guide" target="_blank">🧭 校园导航站</a>
+        <a class="subsite-btn" href="kepu-lesson06.html" target="_blank">🌱 云课堂课件</a>
+        <a class="subsite-btn" href="xiaoyulaoshi.html" target="_blank">🌸 小余老师网站</a>
+      </div>
       <div class="exp-grid">
-        <div class="exp-card project-card" data-pid="peiyang" style="cursor:pointer;"><span class="tag">方案</span><h3>项目化学习培养方案</h3><p>项目负责人，承接学院专项任务，独立推进方案设计、师生访谈调研、需求整理与整套培养方案撰写落地。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="hangyan" style="cursor:pointer;"><span class="tag">竞赛</span><h3>潮流盲盒玩具行研报告</h3><p>团队队长，带队从0到1完成行业研究，用AI辅助Python数据清洗与行业分析，零基础自主攻坚。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="skill" style="cursor:pointer;"><span class="tag">AIGC</span><h3>求职面试AI Skill</h3><p>北辰青年实习产出，设计5步人机协作工作流，明确"人做判断、AI做分析"的边界，已用真实岗位测试验证。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="workflow" style="cursor:pointer;"><span class="tag">AIGC</span><h3>AI智能体与工作流搭建</h3><p>从零基础自主学习AI智能体搭建、自动化工作流设计，把AI从"工具"升级为"可复用的工作流"。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="navsite" style="cursor:pointer;"><span class="tag">网站</span><h3>CTBU一只喵学习干货导航站</h3><p>已上线，面向新生的校园信息导航，把复杂信息整理成能行动的方法。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="teachsite" style="cursor:pointer;"><span class="tag">网站</span><h3>小余老师专属网站</h3><p>已上线，为老师定制的个人展示网站。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="zongce" style="cursor:pointer;"><span class="tag">工具</span><h3>综测评算台</h3><p>给班委做的加分核算工具：上百张证书照片 → 一张可公示、可追溯依据的加分总账，每条加分都标注对应规则条款。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-        <div class="exp-card project-card" data-pid="kepu" style="cursor:pointer;"><span class="tag">课件</span><h3>云课堂创意课件与插件</h3><p>云课堂支教自研的互动课件《生物的启示》，12 页随堂可操作，另附班级积分插件「班级花园」——网络不稳定的教室也能单文件打开用。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
-      
-        <div class="exp-card project-card" data-pid="insight" style="cursor:pointer;"><span class="tag">研究</span><h3>校园招募洞察报告</h3><p>基于一线实践观察（做校园账号 + 卖校园卡 + 评论区）形成的校园招募洞察，覆盖消费、社交、学习、职业焦虑等维度，形成可落地的用户画像与商业建议。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div></div>
+        <div class="exp-card project-card" data-pid="kepu" style="cursor:pointer;"><span class="tag">课件</span><h3>云课堂互动课件与 SOP</h3><p>六年级《趣味科学》全勤 14 节的自研交互课件，12 页随堂可操作，另附班级积分插件「班级花园」，单文件打开即用。沉淀出可复用的「AI + 教育」课件 SOP。</p><p style="font-size:12px;margin-top:8px;"><a href="kepu-lesson06.html" target="_blank" onclick="event.stopPropagation()" style="color:var(--accent-deep);font-weight:bold;">🌱 直接打开这节课的课件 →</a></p></div>
+        <div class="exp-card project-card" data-pid="skill" style="cursor:pointer;"><span class="tag">AIGC</span><h3>求职面试 AI Skill</h3><p>北辰青年实习产出，四步工作流、四道闸，明确「人做判断、AI 做分析」的边界，已用真实岗位测试验证；同一套协作方法复用到 Dify 论文辅助 Agent。</p><p style="font-size:12px;margin-top:8px;"><a href="defense/index.html" target="_blank" onclick="event.stopPropagation()" style="color:var(--accent-deep);font-weight:bold;">📄 查看下载页 →</a>　<a href="skill_doc.html" target="_blank" onclick="event.stopPropagation()" style="color:var(--accent-deep);font-weight:bold;">📖 完整文档</a></p></div>
+        <div class="exp-card project-card" data-pid="navsite" style="cursor:pointer;"><span class="tag">网站</span><h3>CTBU 校园一站式导航站</h3><p>已上线，面向新生的校园信息导航：把分散在群聊和公众号里的信息重组为 8 类 23 个入口，把复杂信息整理成能行动的方法。</p><p style="font-size:12px;margin-top:8px;"><a href="https://belyn13301-ops.github.io/ctbu-guide" target="_blank" onclick="event.stopPropagation()" style="color:var(--accent-deep);font-weight:bold;">🧭 访问导航站 →</a></p></div>
+        <div class="exp-card project-card" data-pid="teachsite" style="cursor:pointer;"><span class="tag">网站</span><h3>小余老师专属网站</h3><p>为爱花的数学老师定制的花园风个人网站，把护嗓功能做进日常——多轮迭代，完全服务于对方真实需求。</p><p style="font-size:12px;margin-top:8px;"><a href="xiaoyulaoshi.html" target="_blank" onclick="event.stopPropagation()" style="color:var(--accent-deep);font-weight:bold;">🌸 访问网站 →</a></p></div>
+        <div class="exp-card project-card" data-pid="insight" style="cursor:pointer;"><span class="tag">研究</span><h3>校园招募洞察报告</h3><p>基于一线实践观察（做校园账号 + 卖校园卡 + 评论区）形成的校园招募洞察，覆盖消费、社交、学习、职业焦虑等维度，形成可落地的用户画像与商业建议。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
+        <div class="exp-card project-card" data-pid="hangyan" style="cursor:pointer;"><span class="tag">竞赛</span><h3>潮流盲盒玩具行研报告</h3><p>团队队长，带队从0到1完成行业研究，用AI辅助Python数据清洗与行业分析，零基础自主攻坚，晋级复赛。</p><p style="font-size:11px;color:var(--accent-deep);margin-top:8px;">▸ 点击查看详情</p></div>
       </div>
     </div>
   </section>
@@ -254,11 +270,16 @@
         <div class="note"><span class="tape tr"></span><div class="q">《咀嚼》</div><div class="body" style="line-height:1.9;font-size:13px;">大抵是焦虑烦躁的缘故，<br>几个蛋挞、四寸小蛋糕、<br>一盒手撕鸡、一盘葡萄……<br>重复性的咀嚼似乎可以抵挡陌生的情绪。<br>你想吐出来，你还是咽了下去，<br>胃酸上泛，你还是咽了下去。<br>我怀念你湿润的眼睛，<br>能够映出南极洲下积淀的亿亿年。<br>我希望它们湿润，<br>正如同我希望你的下一次咀嚼，<br>只是为你带来美味的幸福。</div><div class="meta">诗歌 · 情绪</div></div>
       </div>
 
-      <!-- 关于高考 长文 -->
-      <div style="margin-top:28px;padding:22px 24px;background:var(--paper);border-radius:14px;border:1px solid rgba(160,155,148,.35);box-shadow:0 12px 30px rgba(120,100,85,.12);">
-        <h3 style="font-family:var(--hand);font-size:26px;color:var(--ink);margin-bottom:4px;letter-spacing:1px;">《关于高考》</h3>
-        <p style="font-size:12px;color:var(--ink-soft);margin-bottom:18px;">凌晨三点零六分 · 写给正在难过的你</p>
-        <div style="line-height:2.1;font-size:14px;color:var(--ink);">
+      <!-- 关于高考 长文（默认收起，点开阅读；内容完整不删减） -->
+      <details style="margin-top:28px;padding:22px 24px;background:var(--paper);border-radius:14px;border:1px solid rgba(160,155,148,.35);box-shadow:0 12px 30px rgba(120,100,85,.12);">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span>
+            <span style="font-family:var(--hand);font-size:26px;color:var(--ink);letter-spacing:1px;display:block;">《关于高考》</span>
+            <span style="font-size:12px;color:var(--ink-soft);">凌晨三点零六分 · 写给正在难过的你</span>
+          </span>
+          <span class="essay-toggle" style="flex-shrink:0;padding:6px 16px;background:var(--pink-soft);border:1px solid var(--accent);border-radius:20px;font-size:12px;color:var(--accent-deep);font-family:var(--hand);"><span class="t-open">展开阅读 ↓</span><span class="t-close">收起 ↑</span></span>
+        </summary>
+        <div style="line-height:2.1;font-size:14px;color:var(--ink);margin-top:18px;">
 
           <p style="margin-bottom:16px;">🥤 睡到一半起来喝水，习惯性看了一下消息，QQ访客最近多了很多学弟学妹，还有一些久不联系的朋友。偶尔会在凌晨两点到六点，或是下午两点半这样的时间，收到一些克制又有礼貌的信息："那个……希望没有打扰到学姐""我真的很难过，怎么会考得这么糟糕，到底要怎么办？"</p>
 
@@ -286,7 +307,7 @@
           <p style="margin-bottom:8px;font-weight:bold;font-size:15px;">分数只能定格一场考试，永远无法定格你的人生。<br>感知、思考、扛住困境的韧性，是不确定时代里永远确定、不会失效的力量。</p>
           <p style="text-align:right;color:var(--ink-soft);font-size:13px;margin-top:16px;">晚安 ♡</p>
         </div>
-      </div>
+      </details>
 
       <div style="text-align:center;margin-top:18px;color:var(--ink-soft);font-size:13px;line-height:1.9;">另有3首诗歌入选中国诗歌网每日好诗。<br><span style="font-size:12px;opacity:.72;">诗歌属性指向太明，不做展示。</span></div>
     </div>
@@ -329,19 +350,6 @@
         </div>
         <a href="潮流盲盒玩具行研报告.pdf" target="_blank" style="display:inline-block;padding:10px 20px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;margin-bottom:24px;">📥 下载完整报告PDF</a>
       </div>
-      <div id="pd-pdf-preview-peiyang" style="display:none;margin-top:20px;">
-        <div style="font-size:14px;font-weight:bold;color:var(--accent-deep);margin-bottom:12px;">📄 人才培养方案项目化学习汇报</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-          <img loading="lazy" decoding="async" src="assets/img/img07.jpg" style="width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
-          <img loading="lazy" decoding="async" src="assets/img/img08.jpg" style="width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
-          <img loading="lazy" decoding="async" src="assets/img/img09.jpg" style="width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
-          <img loading="lazy" decoding="async" src="assets/img/img10.jpg" style="width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
-        </div>
-        <div style="text-align:center;">
-          <a href="人才培养方案项目化学习汇报.pdf" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);">📥 下载完整汇报PDF</a>
-        </div>
-      </div>
-
       <div id="pd-pdf-preview-insight" style="display:none;margin-top:20px;">
         <div style="font-size:14px;font-weight:bold;color:var(--accent-deep);margin-bottom:12px;">📄 校园招募洞察报告预览</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
@@ -354,7 +362,7 @@
           <a href="校园招募洞察报告.pdf" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);">📥 下载完整报告PDF</a>
         </div>
       </div>
-
+    </div>
   </section>
   <!-- 教育局实习详情窗口 -->
   <section class="win" id="win-internship" data-win="internship">
@@ -456,7 +464,7 @@
         <span style="display:inline-block;padding:4px 16px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1px solid #81c784;border-radius:20px;font-size:13px;color:#2e7d32;">🌱 乡村教育支教</span>
       </div>
       <h2 style="font-family:var(--hand);font-size:26px;text-align:center;margin-bottom:6px;">北京童年一课 · 云课堂支教讲师</h2>
-      <p style="text-align:center;color:var(--ink-soft);font-size:13px;margin-bottom:20px;">大一寒假起 · 趣味阅读 · 四年级一个班 50 余人</p>
+      <p style="text-align:center;color:var(--ink-soft);font-size:13px;margin-bottom:20px;">2026.1 - 2026.12 · 完整两学期 · 累计服务 100+ 名学生</p>
 
       <!-- 宣传图 -->
       <div style="max-width:520px;margin:0 auto 20px;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.15);">
@@ -467,15 +475,31 @@
       <div style="max-width:560px;margin:0 auto 20px;line-height:2.1;font-size:14px;">
         <p style="font-weight:bold;margin-bottom:8px;">📋 工作内容：</p>
         <p>• 独立完成备课、授课、课堂互动、课后复盘全流程</p>
-        <p>• 长期开展公开授课，为乡村孩子提供优质教育资源</p>
+        <p>• 自研 HTML 互动课件与「班级花园」班级积分插件</p>
+        <p>• 沉淀可复用的「AI + 教育」课件 SOP</p>
         <p>• 通过云课堂平台，跨越地域限制，让教育没有距离</p>
-        <p>• 与孩子互动交流，激发学习兴趣，陪伴成长</p>
       </div>
 
+      <!-- 两学期故事 -->
       <div style="max-width:560px;margin:0 auto 20px;padding:18px 22px;background:var(--paper);border-radius:12px;border-left:3px solid #81c784;line-height:2;font-size:14px;">
-        <p style="font-weight:bold;margin-bottom:8px;">🔄 完整授课流程：</p>
-        <p>需求沟通 → 课程设计 → 备课准备 → 云端授课 → 课堂互动 → 课后复盘 → 持续优化</p>
-        <p style="color:var(--ink-soft);font-size:13px;margin-top:8px;"><b>科目：</b>趣味阅读｜<b>对象：</b>四年级一个班，50 多人｜<b>频率：</b>原计划一学期每周一节<br><b>实际情况：</b>偏远地区网络设备不稳定，对方小学那边常出问题，多次被迫停课，满打满算只上了 2–3 节课。<br><b>备课：</b>提前备课、做 PPT、与助学老师反复沟通，沟通成本比较高。</p>
+        <p style="font-weight:bold;margin-bottom:8px;">🌱 两个学期，一条完整的路：</p>
+        <p><b>春季学期 · 四年级《趣味阅读》</b>（一个班 50 多人）<br>偏远地区网络设备不稳定，对方小学常出问题，多次被迫停课，满打满算只上了几节课。备课照做、PPT照做、与助学老师反复沟通，沟通成本很高——但正是这段磨合，让我把课件做成「单文件 HTML，离线也能打开」。</p>
+        <p style="margin-top:12px;"><b>秋季学期 · 六年级《趣味科学》</b><br>换了个年级，也换了套方法：自研 12 页互动课件《生物的启示》，含倒计时、教师提示、动手环节与「班级花园」积分插件，对方学校电脑再旧、网再卡也能直接开讲。<strong>这一学期全勤上完 14 节课</strong>，没有落下一节。</p>
+        <p style="margin-top:12px;color:var(--ink-soft);font-size:13px;">两学期合计服务 100+ 名学生。课件、教案、学情数据同源维护，按每周一课的节奏持续迭代，沉淀成可复用的「AI + 教育」课件 SOP。</p>
+      </div>
+
+      <!-- 荣誉证书（图片尚未放入时自动隐藏整块，不裂图） -->
+      <div style="max-width:480px;margin:0 auto 20px;">
+        <p style="font-weight:bold;margin-bottom:10px;font-size:14px;">🏅 2026 年秋季学期「优秀课」荣誉证书：</p>
+        <div style="border-radius:10px;overflow:hidden;box-shadow:0 10px 36px rgba(0,0,0,.2);border:1px solid rgba(160,155,148,.3);">
+          <img loading="lazy" decoding="async" src="assets/img/img_zhijiao_honor.jpg" style="width:100%;display:block;" alt="童年一课优秀课荣誉证书" onerror="this.parentElement.parentElement.style.display='none'">
+        </div>
+        <p style="text-align:center;color:var(--ink-soft);font-size:12px;margin-top:8px;">北京童年一课助学发展中心 签发</p>
+      </div>
+
+      <!-- 课件直达 -->
+      <div style="text-align:center;margin:0 auto 20px;">
+        <a href="kepu-lesson06.html" target="_blank" style="display:inline-block;padding:12px 28px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1px solid #81c784;color:#2e7d32;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;">🌱 打开秋季学期的互动课件</a>
       </div>
 
       <!-- 培训证书 -->

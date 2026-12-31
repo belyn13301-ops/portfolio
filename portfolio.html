@@ -382,7 +382,9 @@
 
   /* === Responsive === */
   @media (max-width: 768px) {
-    nav ul { display: none; }
+    nav .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    nav ul { display: flex; gap: 20px; overflow-x: auto; width: 100%; padding-bottom: 4px; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+    nav ul li { flex: none; }
     .hero-title { font-size: 34px; }
     .hero-subtitle { font-size: 15px; }
     .hero-meta { flex-direction: column; gap: 12px; }
@@ -413,6 +415,7 @@
   <div class="nav-inner">
     <div class="logo">龙秋玲 <span>· AI 作品集</span></div>
     <ul>
+      <li><a href="index.html">← 返回桌面</a></li>
       <li><a href="#about">关于我</a></li>
       <li><a href="#works">实习成果</a></li>
       <li><a href="#transfer">方法论迁移</a></li>
@@ -631,6 +634,10 @@
           <span class="deliverable-tag">面试官视角自检表</span>
         </div>
         <div class="work-judgment">这是从「用 AI」到「设计 AI 工作流」的转折点。我不再只是让 AI 帮我做事，而是开始思考：怎样的流程设计能让 AI 的产出更可控、更可复用。</div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="skill_doc.html" style="font-size:12px;color:var(--orange);font-weight:600;text-decoration:none;padding:8px 16px;border:1px solid var(--orange);border-radius:20px;">📖 查看完整 Skill 文档</a>
+          <a href="defense/index.html" style="font-size:12px;color:var(--orange);font-weight:600;text-decoration:none;padding:8px 16px;border:1px solid var(--orange);border-radius:20px;">📦 下载 Skill 包</a>
+        </div>
       </div>
     </div>
 
@@ -824,25 +831,24 @@
         <div class="project-icon">🗺️</div>
         <div class="project-title">CTBU 一只喵 · 学习干货导航站</div>
         <div class="project-desc">整合 6 份校园 PDF 素材，搭建可访问的导航网站。严格执行「按 PDF 原始排版、图片按页码命名对应文字」规则，确保信息准确。</div>
-        <div class="project-link">已部署上线 ↗</div>
+        <a class="project-link" href="https://belyn13301-ops.github.io/ctbu-guide" target="_blank">CTBU 一只喵 · 导航站 ↗</a>
+        <a class="project-link" href="yizhimiao_brand.html" style="margin-left:14px;">品牌推演 →</a>
       </div>
       <div class="project-card">
         <div class="project-icon">👔</div>
         <div class="project-title">大学穿搭指南（男女双版）</div>
         <div class="project-desc">从搭配原则到单品推荐到场景穿搭到季节过渡，8 张卡片覆盖男生版全流程。含口播稿和图文文案，兼顾小红书传播感。</div>
-        <div class="project-link">HTML 可视化指南 ↗</div>
       </div>
       <div class="project-card">
         <div class="project-icon">📋</div>
         <div class="project-title">CTBU 学籍管理全攻略</div>
         <div class="project-desc">10 张小红书风格卡片，从学籍注册到转专业到毕业审核的全流程攻略。含配套文案与标签，可直接发布。</div>
-        <div class="project-link">10 张卡片 + 文案 ↗</div>
       </div>
       <div class="project-card">
         <div class="project-icon">🌸</div>
         <div class="project-title">小余老师专属网站</div>
         <div class="project-desc">为小学数学老师设计的水彩绘本风格个人网站，以护嗓功能为核心。经历多轮迭代，追求精细化与完全服务于对方需求。</div>
-        <div class="project-link">已部署上线 ↗</div>
+        <a class="project-link" href="xiaoyulaoshi.html" target="_blank">小余老师专属网站 ↗</a>
       </div>
     </div>
   </div>
