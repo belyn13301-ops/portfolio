@@ -221,6 +221,7 @@ body{
 .gate-btn{
   font-family:var(--pixel);
   font-size:13px;
+  white-space:nowrap;
   padding:11px 30px;
   border:2px solid;
   border-radius:6px;

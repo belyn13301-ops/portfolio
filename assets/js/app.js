@@ -85,17 +85,6 @@ function defaultTour(force){
   }catch(_){}
 }
 document.getElementById('gateEnter').addEventListener('click',()=>enterWorld(()=>defaultTour(false)));
-/* 极速浏览入口：跳过等待直达桌面并打开履历 */
-(function(){
-  var fastBtn=document.createElement('button');
-  fastBtn.type='button';
-  fastBtn.className='gate-btn enter';
-  fastBtn.textContent='⚡ 极速浏览（直达履历与代表作）';
-  fastBtn.setAttribute('style','margin-top:10px;font-size:12.5px;padding:10px 22px;opacity:.88;');
-  fastBtn.addEventListener('click',function(e){e.stopPropagation();enterWorld(()=>defaultTour(true));});
-  var leave=document.getElementById('gateLeave');
-  if(leave&&leave.parentElement)leave.parentElement.appendChild(fastBtn);
-})();
 
 /* 点击"再想想" → 显示器抖动 + 文字变化 */
 const leaveTexts=[
