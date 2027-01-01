@@ -1114,3 +1114,13 @@ body.night .hint-bubble{background:rgba(35,28,55,.96);color:var(--ink);box-shado
 #win-note .essay-toggle .t-close{display:none;}
 #win-note details[open] .essay-toggle .t-close{display:inline;}
 #win-note details[open] .essay-toggle .t-open{display:none;}
+
+/* ===== contact 话题胶囊（2027-01-01 定稿） ===== */
+.cap-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:0 auto;}
+.cap-row .cap{
+  padding:7px 16px;border-radius:24px;font-size:12.5px;cursor:pointer;font-family:var(--hand);
+  background:var(--pink-soft);border:1px solid var(--accent);color:var(--accent-deep);
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.cap-row .cap:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(212,138,160,.28);background:var(--accent);color:#fff;}
+.cap-row .cap:active{transform:translateY(0) scale(.97);}

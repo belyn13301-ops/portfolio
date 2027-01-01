@@ -74,25 +74,14 @@ function enterWorld(afterReady){
     },1000);
   },1000);
 }
-/* 进入桌面后的默认导览：首次自动打开履历，避免访客面对空桌面不知所措 */
-function defaultTour(force){
-  if(force){openWin('about');return;}
-  try{
-    if(!sessionStorage.getItem('ctbu-welcomed')){
-      sessionStorage.setItem('ctbu-welcomed','1');
-      setTimeout(()=>openWin('about'),400);
-    }
-  }catch(_){}
-}
-document.getElementById('gateEnter').addEventListener('click',()=>enterWorld(()=>defaultTour(false)));
+/* 进入桌面后保持安静：停在壁纸与图标上，不自动弹出任何窗口，谁有兴趣谁自己推门进去看 */
+document.getElementById('gateEnter').addEventListener('click',()=>enterWorld());
 
-/* 点击"再想想" → 显示器抖动 + 文字变化 */
+/* 点击"再想想" → 显示器抖动 + 终端轻柔地回一句俏皮话 */
 const leaveTexts=[
-  '再想想？确定吗？♡',
-  '真的要离开吗？这里有星星哦 ✦',
-  '再考虑一下嘛～',
-  '好吧，我等你回来 (｡•́︿•̀｡)',
-  '那就再陪你一会儿～'
+  '里面其实只有一只慢吞吞的猫和她的桌面',
+  '猫说她不着急，可以再陪你等一会儿 ♡',
+  '好吧，桌面会一直亮着，你随时回来 (｡•́︿•̀｡)'
 ];
 let leaveIdx=0;
 document.getElementById('gateLeave').addEventListener('click',()=>{
@@ -201,30 +190,27 @@ const WINDOWS=[
 /* ============ 项目详情数据（图片/视频后续自己填） ============ */
 const PROJECTS={
   hangyan:{tag:'竞赛',title:'潮流盲盒玩具行研报告',meta:'角色：团队队长｜时间：大一下｜赛事：2026第四届全国大学生预见未来行研大赛（复赛）',
-    desc:'4人团队，我任队长，负责选题、分工与进度统筹，带队从0到1完成潮流盲盒玩具行业研究。零基础起步，自学AI智能体搭建与自动化工作流，用AI辅助完成Python数据清洗与行业分析。过程中确立了一条原则：AI做执行，人做判断——所有分析结论必须回到原始数据校验。',
+    desc:'大一那年和另外三位同学组成四人小队，第一次从零开始看一个真实的消费行业。没有经验，就干脆一边跑去线下门店蹲点看陈列、看买单的人，一边通宵研究数据处理，用AI辅助Python把问卷和交叉表理顺。过程中确立了一条原则：AI做执行，人做判断——所有分析结论必须回到原始数据校验。',
     images:[],video:'',
-    result:'进入复赛（决赛未进）；产出《潮流盲盒玩具行研报告》完整PDF；零基础掌握AI智能体搭建与Python数据清洗；沉淀出「人做判断、AI做分析」的协作原则，成为后续AI Skill设计的方法论基础。'},
-  skill:{tag:'AIGC',title:'求职面试AI Skill',meta:'角色：设计者｜时间：2026暑期｜项目：北辰青年实习',
-    desc:'北辰青年实习期间产出。把「精准投递」做成5步工作流：岗位拆解 → 经历匹配 → 简历定制 → 面试准备 → 面试官视角复盘。每一步都明确划分AI做什么、人做什么。四条不可违背的原则：一岗一策、证据导向（不编造）、诚实面对缺口、人做判断。',
+    result:'最后从产品体验与情绪价值切入写完报告，晋级了全国大学生预见未来行研大赛复赛；零基础掌握AI智能体搭建与Python数据清洗。'},
+  skill:{tag:'工作流',title:'求职面试工作流设计',meta:'起点：校园账号经营中的真实痛点｜方法：一岗一策五步工作流｜边界：AI做分析，人拍板',
+    desc:'在校园账号经营中，发现通用模板难贴合岗位真实要求，缺一套可跨场景复用的方法。所以针对一岗一策搭建五步工作流：岗位拆解、经历匹配矩阵、简历定制、面试准备、面试官视角复盘。AI负责拆岗位、对关键词、列清单，留哪段经历、怎么坦诚面对缺口，全由人来拍板，中间加上防注水校验。',
     images:[],video:'',
-    result:'产出可复用的AI Skill文档（v1.1，Step5 为迭代新增）；已用阿里巴巴产品经理-用户研究方向岗位完成真实测试验证；协作原则可迁移到其他工作流设计。',doc:'skill_doc.html',docLabel:'📖 完整设计文档',
-    links:[{href:'defense/index.html',label:'📄 Skill 下载页'}]},
-  navsite:{tag:'网站',title:'CTBU一只喵学习干货导航站',meta:'角色：独立开发者｜状态：已上线｜对象：CTBU新生',
-    desc:'面向新生的校园信息导航网站，把分散在各个群和公众号里的信息，按「入学 / 学习 / 生活」重组为能按场景检索的结构，减少新生信息差。从信息梳理到设计开发独立完成。',
+    result:'方案在真实的互联网产品岗位上跑通后，入围了校简历设计大赛决赛；后来还顺手把这套思路搬进了基于Dify的文献整理工作流，承担文献梳理、写作校对与格式统一。',
+    links:[{href:'resume-defense.html',label:'🏆 简历大赛决赛答辩'}],qr:1},
+  wujie:{tag:'教育',title:'无界云枢与小学科学虚拟实验',meta:'起点：六年级科学课备课卡住的那支笔｜形态：5MB以内单文件离线课件｜伙伴：快二十个不同专业的同学',
+    desc:'起初只是给六年级科学课备课，写着写着就停了笔：科学课光靠嘴讲很难听明白，可屏幕那头既没有实验器材，网也常掉线。所以我用网页画了一盏小灯泡电路，画完又想，六年级的孩子其实已经可以看清灯泡里面究竟是怎么亮的，于是又把偏卡通的第一版推翻，重画了内部构造。',
     images:[],video:'',
-    result:'网站已上线，覆盖 8 类 23 个入口；作为CTBU一只喵品牌的内容载体之一。',website:'https://belyn13301-ops.github.io/ctbu-guide/'},
-  teachsite:{tag:'网站',title:'小余老师专属网站',meta:'角色：独立开发者｜状态：已上线｜对象：数学老师',
-    desc:'这是为喜欢花的小余老师定制的个人网站，从发现需求到设计完成，均为独立进行。做成温馨的花园风格——因为她爱花；页面里还留了护嗓小贴士，讲几节课，嗓子最辛苦。',
+    result:'这是一件很小的事情，也许可以做得更好一些，就索性拉了快二十个不同专业的同学一起往下做。我们特意把东西做得很轻，不搭庞大复杂的平台，每份资源都压在5MB以内，不用登录也不用联网，老师下载好就能直接放进自己的课堂。教研和研发也常为了细节吵成一团，一起磨出了近三十项经过测试的资源，也和公益机构达成了合作共识，大家一起商量着把这些代码送进更多乡村教室。',
+    links:[{href:'circuit-lab.html',label:'💡 点亮小灯泡的实验'},{href:'kepu-lesson06.html',label:'🌱 在线体验《生物的启示》'}]},
+  navsite:{tag:'网站',title:'CTBU 校园一站式导航站',meta:'角色：独立开发者｜状态：已上线｜对象：CTBU新生和家长',
+    desc:'自己做校园账号、带新生群的时候才发现，刚进大学的同学和家长最耗神的事，是在真假难辨的消息里找官方入口。对比过几个同类网站后，我用AI帮着搭了一个一站式导航页，把八大类二十三个常用入口和三维云校园收在一处，右下角放了个悬浮答疑小助手，希望新来的同学打开这一个页面，就能自己把大多事情办顺。',
     images:[],video:'',
-    result:'网站已上线；获得老师认可。',website:'xiaoyulaoshi.html'},
-  kepu:{tag:'课件',title:'云课堂创意课件与插件',meta:'角色：课程设计 & 前端实现｜时间：2026 秋 · 六年级趣味科学｜形式：单文件交互网页',
-    desc:'给云课堂六年级孩子做的互动课件《生物的启示》。不是把 PPT 搬到网页上，而是按真实课堂节奏重新设计：12 页，含 40 分钟倒计时、教师提示（T 键随时看）、动手环节、过关挑战和收口金句页；下课前还能打开「班级花园」——一个把举手、答题、分享换成花朵与积分的班级积分插件，把课堂氛围和纪律一起解决。整个项目写成单个 HTML 文件，不依赖网络和外部素材，对方学校电脑再旧、网再卡，也能直接打开就讲。',
+    result:'网站已上线，覆盖八大类二十三个常用官方入口，悬浮答疑小助手随问随答。',website:'https://belyn13301-ops.github.io/ctbu-guide/'},
+  teachsite:{tag:'网站',title:'小余老师的花园手札',meta:'角色：独立开发者｜状态：已上线｜对象：小学数学老师小余',
+    desc:'小余老师是教小学数学的，每天上课很费嗓子，平时又爱在阳台上侍弄花草。我便给她搭了一座不对外打扰的小花园：旧纸卷和水彩的底色，润嗓茶方和护嗓法子收进锦囊，能直接存照片的花田手记，十二个月的花事月历，页尾还藏了几朵点一下会发出音阶的小花，和随手算两道的算术小游戏。',
     images:[],video:'',
-    result:'完成 12 页《生物的启示》40 分钟完整课件，已在 2026.10.28 的云课堂讲授；配套倒计时、教师提示、随机点名与班级花园积分插件；课件、教案、学情数据同源维护，按每周一课的节奏持续迭代。',doc:'kepu-lesson06.html',docLabel:'🌱 打开这节课的课件'},
-  insight:{tag:'研究',title:'校园招募洞察报告',meta:'角色：主笔｜时间：2026暑期｜北辰青年实习产出',
-    desc:'面向Z世代大学生群体的系统化洞察，覆盖消费行为、社交习惯、学习方式、职业焦虑四个维度。方法上我没有做问卷和正式访谈——而是把自己放在一线：一边做校园账号、卖校园卡，一边在评论区接触大量学生和家长，再和同在一线的同事交流，把真正碰到的问题和痛点沉淀成用户画像与商业建议。',
-    images:[],video:'',
-    result:'完成11页完整洞察报告；建立大学生用户画像；输出可落地的商业建议。方法说明：洞察来自一线实践观察（做账号 + 卖校园卡 + 评论区），非问卷抽样，结论的适用边界我自己会主动说明。'}
+    result:'跟着小余老师的真实使用习惯改了好几轮，细节都很合手。网站不对外打扰，只希望她忙完一天点进来时，能刚好歇一口气。',website:'xiaoyulaoshi.html'}
 };
 
 /* 打开项目详情 */
@@ -293,6 +279,10 @@ function openProjectDetail(pid){
     if(p.website){
       var btn = '<br><br><a href="' + p.website + '" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--accent);color:#fff;border-radius:24px;text-decoration:none;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(212,138,160,.3);">🌐 访问这个网站</a>';
       document.getElementById('pd-result').innerHTML += btn;
+    }
+    if(p.qr){
+      var qrTpl=document.getElementById('tpl-skill-qr');
+      if(qrTpl)document.getElementById('pd-result').innerHTML += qrTpl.innerHTML;
     }
   }
   const win=document.getElementById('win-project-detail');
@@ -646,5 +636,33 @@ function closeZhijiao(){
       var val=platData[key]||key;
       copyText(val,function(){toast('已复制：'+val);});
     });
+  });
+  /* 话题胶囊：点选即替对方拼好一句不尴尬的开场白，并复制邮箱 */
+  var emailVal='long_qiuling001@163.com';
+  document.querySelectorAll('#win-contact .cap').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      copyText(emailVal,function(){
+        toast('已复制邮箱 ♥ 开场白帮你备好了：'+btn.dataset.line);
+      });
+    });
+  });
+})();
+
+/* ============ 《关于高考》文末的安静小互动：读到这里了，抱抱你 ============ */
+(function(){
+  var btn=document.getElementById('hugBtn');
+  if(!btn)return;
+  var replies=[
+    '抱抱。你已经走了很远的路了 ♡',
+    '辛苦啦，接下来的路，我们慢慢走',
+    '月亮的背面很难看到，但它一直亮着',
+    '允许自己停下来，也是一种往前走'
+  ];
+  var i=0;
+  var out=document.getElementById('hugReply');
+  btn.addEventListener('click',function(){
+    if(out)out.textContent=replies[i%replies.length];
+    i++;
   });
 })();
