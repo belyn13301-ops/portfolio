@@ -48,13 +48,6 @@ if(__booted){
 }else{
   typeBios();
   var __bootTimer=setTimeout(showGate,4200);
-  /* 可点击的跳过按钮 */
-  var skipBtn=document.createElement('button');
-  skipBtn.type='button';
-  skipBtn.textContent='跳过动画 Skip →';
-  skipBtn.setAttribute('style','position:absolute;right:18px;bottom:16px;z-index:50;background:rgba(255,255,255,.08);color:#cfc8ff;border:1px solid rgba(207,200,255,.4);border-radius:16px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;');
-  skipBtn.addEventListener('click',function(){clearTimeout(__bootTimer);showGate();});
-  bootEl.appendChild(skipBtn);
 }
 
 /* 点击"进入" → 显示器放大过渡 → CRT扫描线 → 大显示器桌面 */
