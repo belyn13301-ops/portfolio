@@ -30,7 +30,6 @@ function typeBios(){
     setTimeout(typeBios,220);
   }
 }
-typeBios();
 
 /* BIOS结束 → 显示进入世界界面（CRT显示器） */
 const bootEl=document.getElementById('bootScreen');
@@ -182,8 +181,8 @@ const WINDOWS=[
 
 /* ============ 项目详情数据（图片/视频后续自己填） ============ */
 const PROJECTS={
-  hangyan:{tag:'竞赛',title:'潮流盲盒玩具行研报告',meta:'角色：团队队长｜时间：大一下｜赛事：2026第四届全国大学生预见未来行研大赛（复赛）',
-    desc:'大一那年和另外三位同学组成四人小队，第一次从零开始看一个真实的消费行业。没有经验，就干脆一边跑去线下门店蹲点看陈列、看买单的人，一边通宵研究数据处理，用AI辅助Python把问卷和交叉表理顺。过程中确立了一条原则：AI做执行，人做判断——所有分析结论必须回到原始数据校验。',
+  hangyan:{tag:'竞赛',title:'潮流盲盒玩具行业研究',meta:'角色：团队队长｜时间：大一下｜赛事：2026第四届全国大学生预见未来行研大赛（复赛）',
+    desc:'大一那年和另外三位同学组成四人小队，第一次从零开始看一个真实的消费行业。没有经验，就干脆一边跑去线下门店蹲点看陈列、看买单的人，一边通宵研究数据处理，用AI辅助Python把问卷和交叉表理顺。过程中确立了一条原则：AI做执行，人做判断：所有分析结论必须回到原始数据校验。',
     images:[],video:'',
     result:'最后从产品体验与情绪价值切入写完报告，晋级了全国大学生预见未来行研大赛复赛；零基础掌握AI智能体搭建与Python数据清洗。'},
   skill:{tag:'工作流',title:'求职面试工作流设计',meta:'起点：校园账号经营中的真实痛点｜方法：一岗一策五步工作流｜边界：AI做分析，人拍板',
@@ -191,15 +190,15 @@ const PROJECTS={
     images:[],video:'',
     result:'方案在真实的互联网产品岗位上跑通后，入围了校简历设计大赛决赛；后来还顺手把这套思路搬进了基于Dify的文献整理工作流，承担文献梳理、写作校对与格式统一。',
     links:[{href:'resume-defense.html',label:'🏆 简历大赛决赛答辩'}],qr:1},
-  wujie:{tag:'教育',title:'无界云枢与小学科学虚拟实验',meta:'起点：六年级科学课备课卡住的那支笔｜形态：5MB以内单文件离线课件｜伙伴：快二十个不同专业的同学',
+  wujie:{tag:'教育',title:'无界云枢与小学科学虚拟实验资源',meta:'起点：六年级科学课备课卡住的那支笔｜形态：5MB以内单文件离线课件｜伙伴：快二十个不同专业的同学',
     desc:'起初只是给六年级科学课备课，写着写着就停了笔：科学课光靠嘴讲很难听明白，可屏幕那头既没有实验器材，网也常掉线。所以我用网页画了一盏小灯泡电路，画完又想，六年级的孩子其实已经可以看清灯泡里面究竟是怎么亮的，于是又把偏卡通的第一版推翻，重画了内部构造。',
     images:[],video:'',
     result:'这是一件很小的事情，也许可以做得更好一些，就索性拉了快二十个不同专业的同学一起往下做。我们特意把东西做得很轻，不搭庞大复杂的平台，每份资源都压在5MB以内，不用登录也不用联网，老师下载好就能直接放进自己的课堂。教研和研发也常为了细节吵成一团，一起磨出了近三十项经过测试的资源，也和公益机构达成了合作共识，大家一起商量着把这些代码送进更多乡村教室。',
     links:[{href:'circuit-lab.html',label:'💡 点亮小灯泡的实验'},{href:'kepu-lesson06.html',label:'🌱 在线体验《生物的启示》'}]},
   navsite:{tag:'网站',title:'CTBU 校园一站式导航站',meta:'角色：独立开发者｜状态：已上线｜对象：CTBU新生和家长',
-    desc:'自己做校园账号、带新生群的时候才发现，刚进大学的同学和家长最耗神的事，是在真假难辨的消息里找官方入口。对比过几个同类网站后，我用AI帮着搭了一个一站式导航页，把八大类二十三个常用入口和三维云校园收在一处，右下角放了个悬浮答疑小助手，希望新来的同学打开这一个页面，就能自己把大多事情办顺。',
+    desc:'自己做校园账号、带新生群的时候才发现，刚进大学的同学和家长最耗神的事，是在真假难辨的消息里找官方入口。对比过几个同类网站后，我用AI帮着搭了一个一站式导航页，把十一个分类的新生干货和三维云校园收在一处，右下角放了个悬浮答疑小助手，希望新来的同学打开这一个页面，就能自己把大多事情办顺。',
     images:[],video:'',
-    result:'网站已上线，覆盖八大类二十三个常用官方入口，悬浮答疑小助手随问随答。',website:'https://belyn13301-ops.github.io/ctbu-guide/'},
+    result:'网站已上线，覆盖十一个分类三十多条新生干货，悬浮答疑小助手随问随答。',website:'https://belyn13301-ops.github.io/ctbu-guide/'},
   teachsite:{tag:'网站',title:'小余老师的花园手札',meta:'角色：独立开发者｜状态：已上线｜对象：小学数学老师小余',
     desc:'小余老师是教小学数学的，每天上课很费嗓子，平时又爱在阳台上侍弄花草。我便给她搭了一座不对外打扰的小花园：旧纸卷和水彩的底色，润嗓茶方和护嗓法子收进锦囊，能直接存照片的花田手记，十二个月的花事月历，页尾还藏了几朵点一下会发出音阶的小花，和随手算两道的算术小游戏。',
     images:[],video:'',
@@ -210,10 +209,8 @@ const PROJECTS={
 function openProjectDetail(pid){
   const p=PROJECTS[pid];if(!p)return;
   const isHangyan=(pid==='hangyan');
-  const isInsight=(pid==='insight');
   document.getElementById('pd-pdf-preview').style.display=isHangyan?'block':'none';
-  document.getElementById('pd-pdf-preview-insight').style.display=isInsight?'block':'none';
-  if(isHangyan||isInsight){
+  if(isHangyan){
     // hangyan项目只显示PDF预览，隐藏其他内容
     document.getElementById('pd-tag').style.display='none';
     document.getElementById('pd-title').style.display='none';
@@ -283,7 +280,7 @@ function openProjectDetail(pid){
   focusWin(win.dataset.win);
   placeWin(win);                       /* 项目详情是最常点的窗口，也要居中弹出 */
   const titleEl=win.querySelector('.win-title');titleEl.textContent='';
-  const full=isHangyan?'潮流盲盒玩具行研报告.pdf':(isInsight?'校园招募洞察报告.pdf':p.title);let i=0;
+  const full=isHangyan?'潮流盲盒玩具行研报告.pdf':p.title;let i=0;
   const iv=setInterval(()=>{titleEl.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(iv);},55);
 }function closeProjectDetail(){
   const win=document.getElementById('win-project-detail');
@@ -485,16 +482,6 @@ function butterflyRest(){
   setTimeout(()=>{bfly.classList.remove('resting');bfly.style.left='';bfly.style.top='';},4000);
 }
 setInterval(butterflyRest,10000);
-
-var resumeBtn=document.getElementById('resumeBtn');
-if(resumeBtn){                       /* 按钮可能已被移除，判空避免整块脚本报错 */
-resumeBtn.addEventListener('click',()=>{
-  const txt='CTBU一只喵 · 个人简历（占位）\n\n—— 本文件为网站自动生成的占位简历，请替换为真实内容后使用。\n\n昵称：秋玲 / CTBU一只喵\n学校：重庆工商大学 · 市场营销\n定位：值得信赖的学姐 · 校园干货 / 成长思考 / AI 工具赋能\n平台：小红书 / 抖音 / 公众号 / 知乎\n';
-  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='CTBU一只喵_简历.txt';a.click();URL.revokeObjectURL(a.href);
-});
-}
 
 /* 手机端不再自动展开全部窗口：与电脑端一致，等用户自己点图标开窗口 */
 
